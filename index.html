@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESL Word Families: Verbs & Nouns — inform/information, develop/development</title>
+    <style>
+        :root {
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --sub: #5a6c7d;
+            --accent: #3a7bd5;
+            --accent-hover: #2f68b9;
+            --verb: #e74c3c;
+            --verb-light: #fdecea;
+            --verb-border: #f5c6cb;
+            --noun: #27ae60;
+            --noun-light: #eafaf1;
+            --noun-border: #b7dfc5;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --warning-bg: #fff9e6;
+            --warning-border: #f0d878;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --transition: 0.2s ease;
+            --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font);
+            background: #e8edf2;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 28px 20px 18px;
+        }
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1d23;
+            letter-spacing: -0.3px;
+        }
+        .header .subtitle {
+            color: var(--sub);
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: var(--card);
+            color: var(--sub);
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            white-space: nowrap;
+        }
+        .tab-btn:hover {
+            background: #eef2f7;
+            color: var(--text);
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(58, 123, 213, 0.35);
+        }
+
+        /* Card */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 28px 30px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+        }
+        .card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: #1a1d23;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: #1a1d23;
+            font-weight: 600;
+        }
+        .card .card-subtitle {
+            color: var(--sub);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        /* Legend boxes */
+        .legend-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .legend-box {
+            flex: 1;
+            min-width: 140px;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .legend-verb {
+            background: var(--verb-light);
+            border: 2px solid var(--verb-border);
+            color: var(--verb);
+        }
+        .legend-noun {
+            background: var(--noun-light);
+            border: 2px solid var(--noun-border);
+            color: var(--noun);
+        }
+
+        /* Tables */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 0.93rem;
+        }
+        .info-table th,
+        .info-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .info-table th {
+            background: #f1f4f8;
+            font-weight: 700;
+            color: #1a1d23;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .info-table .tag-verb {
+            display: inline-block;
+            background: var(--verb-light);
+            color: var(--verb);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .info-table .tag-noun {
+            display: inline-block;
+            background: var(--noun-light);
+            color: var(--noun);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* Gap fill */
+        .gap-sentence {
+            font-size: 1rem;
+            margin: 8px 0;
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .gap-sentence .gap-num {
+            font-weight: 700;
+            color: var(--sub);
+            min-width: 22px;
+        }
+        .gap-input {
+            width: 170px;
+            padding: 8px 12px;
+            border: 2px solid #dde3ea;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: border var(--transition);
+            font-family: var(--font);
+        }
+        .gap-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(58, 123, 213, 0.1);
+        }
+        .gap-input.correct {
+            border-color: var(--success);
+            background: #eafaf1;
+        }
+        .gap-input.wrong {
+            border-color: var(--error);
+            background: #fef5f5;
+        }
+        .gap-feedback {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 4px;
+            min-width: 60px;
+        }
+        .gap-feedback.ok {
+            color: var(--success);
+        }
+        .gap-feedback.err {
+            color: var(--error);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all var(--transition);
+            font-family: var(--font);
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 3px 12px rgba(58, 123, 213, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            box-shadow: 0 5px 18px rgba(58, 123, 213, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: #fff;
+            border: 2px solid #dde3ea;
+            color: var(--text);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            border-radius: 20px;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        /* Score */
+        .score-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 10px 0 16px;
+            padding: 10px 16px;
+            background: #f8fafc;
+            border-radius: 24px;
+        }
+        .score-pill {
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+        .score-correct {
+            background: #eafaf1;
+            color: var(--noun);
+        }
+        .score-wrong {
+            background: #fef5f5;
+            color: var(--verb);
+        }
+
+        /* Sort activity */
+        .sort-area {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 12px 0;
+        }
+        .sort-column {
+            flex: 1;
+            min-width: 160px;
+            min-height: 160px;
+            border: 2px dashed #dde3ea;
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            text-align: center;
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .sort-column h4 {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .sort-column .sort-pool {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-content: flex-start;
+            min-height: 50px;
+        }
+        .sort-column.drag-over {
+            border-color: var(--accent);
+            background: #f0f5fc;
+        }
+        .sort-item {
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 4px;
+            background: #fff;
+            border: 2px solid #dde3ea;
+            border-radius: 20px;
+            cursor: grab;
+            font-weight: 600;
+            transition: all var(--transition);
+            user-select: none;
+        }
+        .sort-item:active {
+            cursor: grabbing;
+            box-shadow: var(--shadow-lg);
+        }
+        .sort-item.correct-place {
+            border-color: var(--success);
+            background: #eafaf1;
+        }
+        .sort-item.wrong-place {
+            border-color: var(--error);
+            background: #fef5f5;
+        }
+        .sort-source-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            padding: 10px;
+            min-height: 60px;
+            border: 2px dashed transparent;
+            border-radius: var(--radius-sm);
+            transition: border-color var(--transition);
+            margin-top: 8px;
+        }
+        .sort-source-pool.drag-over {
+            border-color: var(--accent);
+            background: #fafbfc;
+        }
+
+        /* Sentence frame quiz */
+        .frame-sentence {
+            font-size: 1rem;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .frame-blank {
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .choice-btn {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 2px solid #dde3ea;
+            background: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 0.9rem;
+        }
+        .choice-btn:hover {
+            border-color: var(--accent);
+            background: #f0f5fc;
+        }
+        .choice-btn.chosen-correct {
+            border-color: var(--success);
+            background: #eafaf1;
+            color: #1e7e48;
+            pointer-events: none;
+        }
+        .choice-btn.chosen-wrong {
+            border-color: var(--error);
+            background: #fef5f5;
+            color: #b03a2e;
+            pointer-events: none;
+        }
+        .choice-btn:disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .frame-feedback {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        /* Alert / note */
+        .note {
+            background: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            padding: 12px 16px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.9rem;
+            margin: 12px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .card {
+                padding: 18px 14px;
+            }
+            .gap-input {
+                width: 130px;
+            }
+            .legend-row {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .tabs {
+                gap: 4px;
+            }
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
+            .sort-area {
+                flex-direction: column;
+            }
+        }
+
+        /* Hidden sections */
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+
+        /* Highlighted word */
+        .hl {
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 3px;
+        }
+        .hl-v {
+            background: #fdecea;
+            color: #c0392b;
+        }
+        .hl-n {
+            background: #eafaf1;
+            color: #1e7e48;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Verbs & Nouns: Word Families</h1>
+            <p class="subtitle">Master the difference between <em>inform</em> & <em>information</em>, <em>develop</em> & <em>development</em></p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="learn">📖 Learn</button>
+            <button class="tab-btn" data-tab="practice1">✍️ Gap-Fill 1</button>
+            <button class="tab-btn" data-tab="practice2">✍️ Gap-Fill 2</button>
+            <button class="tab-btn" data-tab="sort">🔀 Sort</button>
+            <button class="tab-btn" data-tab="sentenceframes">📝 Sentence Frames</button>
+        </div>
+
+        <!-- LEARN SECTION -->
+        <div class="section active" id="learn">
+            <div class="card">
+                <h2>🧠 The "Job" of the Word</h2>
+                <p class="card-subtitle">Every word has a grammatical job. Is it an <strong>action</strong> (verb) or a <strong>thing/idea</strong> (noun)?</p>
+                <div class="legend-row">
+                    <div class="legend-box legend-verb">🔴 VERB = Action / Process<br><small>can change tense, follows subject</small></div>
+                    <div class="legend-box legend-noun">🟢 NOUN = Thing / Idea / Concept<br><small>can take "a / an / the", follows adjectives</small></div>
+                </div>
+            </div>
+            <div class="card">
+                <h2>🔍 Suffix Signals</h2>
+                <p class="card-subtitle">Certain word endings scream <strong>"I'm a noun!"</strong></p>
+                <table class="info-table">
+                    <thead><tr><th>Suffix</th><th>Signals</th><th>Examples</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>-tion / -sion</strong></td><td><span class="tag-noun">NOUN</span></td><td>inform → information, educate → education, explain → explanation, organize → organization</td></tr>
+                        <tr><td><strong>-ment</strong></td><td><span class="tag-noun">NOUN</span></td><td>develop → development, govern → government, agree → agreement, improve → improvement</td></tr>
+                    </tbody>
+                </table>
+                <div class="note">💡 <strong>Quick trick:</strong> Can you put <strong>"the"</strong> or <strong>"a"</strong> before it? → Noun. Can you add <em>-ed</em>? → Verb.</div>
+            </div>
+            <div class="card">
+                <h2>👨‍👩‍👧 Word Family Chart</h2>
+                <table class="info-table">
+                    <thead><tr><th>Verb (action)</th><th>Noun (thing/idea)</th><th>Adjective</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="tag-verb">inform</span></td><td><span class="tag-noun">information</span></td><td>informative</td></tr>
+                        <tr><td><span class="tag-verb">develop</span></td><td><span class="tag-noun">development</span></td><td>developed / developing</td></tr>
+                        <tr><td><span class="tag-verb">manage</span></td><td><span class="tag-noun">management</span></td><td>manageable</td></tr>
+                        <tr><td><span class="tag-verb">explain</span></td><td><span class="tag-noun">explanation</span></td><td>explanatory</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <h2>🎯 Meaning Differences</h2>
+                <p><strong><span class="hl hl-v">inform</span></strong> = the act of telling; <strong><span class="hl hl-n">information</span></strong> = the facts themselves.</p>
+                <p><strong><span class="hl hl-v">develop</span></strong> = the process of growing; <strong><span class="hl hl-n">development</span></strong> = the whole process, a new product, or a project.</p>
+            </div>
+            <div class="card">
+                <h2>🔎 More Word Families in Context</h2>
+                <table class="info-table">
+                    <thead><tr><th>Verb</th><th>Noun</th><th>Example (Verb)</th><th>Example (Noun)</th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="tag-verb">manage</span></td><td><span class="tag-noun">management</span></td><td>She can <strong>manage</strong> the project.</td><td>Good <strong>management</strong> is key.</td></tr>
+                        <tr><td><span class="tag-verb">explain</span></td><td><span class="tag-noun">explanation</span></td><td>Please <strong>explain</strong> the rules.</td><td>His <strong>explanation</strong> was clear.</td></tr>
+                        <tr><td><span class="tag-verb">agree</span></td><td><span class="tag-noun">agreement</span></td><td>They finally <strong>agreed</strong>.</td><td>We signed an <strong>agreement</strong>.</td></tr>
+                        <tr><td><span class="tag-verb">improve</span></td><td><span class="tag-noun">improvement</span></td><td>You need to <strong>improve</strong>.</td><td>There's a big <strong>improvement</strong>.</td></tr>
+                        <tr><td><span class="tag-verb">celebrate</span></td><td><span class="tag-noun">celebration</span></td><td>We will <strong>celebrate</strong>.</td><td>The <strong>celebration</strong> lasted all night.</td></tr>
+                        <tr><td><span class="tag-verb">organize</span></td><td><span class="tag-noun">organization</span></td><td>He helped <strong>organize</strong> the event.</td><td>She works for a large <strong>organization</strong>.</td></tr>
+                    </tbody>
+                </table>
+                <div class="note">🧩 Many verbs add <em>-tion</em>, <em>-sion</em>, or <em>-ment</em> to become nouns. Always ask: <em>What is the noun form?</em></div>
+            </div>
+        </div>
+
+        <!-- PRACTICE 1 -->
+        <div class="section" id="practice1">
+            <div class="card">
+                <h2>✍️ Practice Set 1: <em>inform</em> vs <em>information</em></h2>
+                <div id="gap1-container"></div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="check1-btn">✅ Check Answers</button>
+                    <button class="btn btn-outline" id="reset1-btn">🔄 Reset</button>
+                </div>
+                <div class="score-bar" id="score1-bar" style="display:none;">
+                    <span>Result:</span>
+                    <span class="score-pill score-correct" id="score1-ok">✅ 0</span>
+                    <span class="score-pill score-wrong" id="score1-err">❌ 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRACTICE 2 -->
+        <div class="section" id="practice2">
+            <div class="card">
+                <h2>✍️ Practice Set 2: <em>develop</em> vs <em>development</em></h2>
+                <div id="gap2-container"></div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="check2-btn">✅ Check Answers</button>
+                    <button class="btn btn-outline" id="reset2-btn">🔄 Reset</button>
+                </div>
+                <div class="score-bar" id="score2-bar" style="display:none;">
+                    <span>Result:</span>
+                    <span class="score-pill score-correct" id="score2-ok">✅ 0</span>
+                    <span class="score-pill score-wrong" id="score2-err">❌ 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SORT SECTION -->
+        <div class="section" id="sort">
+            <div class="card">
+                <h2>🔀 Sort the Words</h2>
+                <p class="card-subtitle">Drag words from the pool into the <strong>Verb</strong> or <strong>Noun</strong> column. You can also drag them back to the pool or between columns.</p>
+                <div class="sort-area">
+                    <div class="sort-column" id="sort-verb-col" data-accept="verb">
+                        <h4>🔴 VERB Column</h4>
+                        <div class="sort-pool" id="sort-verb-drop"></div>
+                    </div>
+                    <div class="sort-column" id="sort-noun-col" data-accept="noun">
+                        <h4>🟢 NOUN Column</h4>
+                        <div class="sort-pool" id="sort-noun-drop"></div>
+                    </div>
+                </div>
+                <div class="sort-source-pool" id="sort-source"></div>
+                <div class="btn-row">
+                    <button class="btn btn-primary" id="sort-check-btn">✅ Check Sort</button>
+                    <button class="btn btn-outline" id="sort-reset-btn">🔄 Reset</button>
+                </div>
+                <div class="score-bar" id="sort-score-bar" style="display:none;">
+                    <span>Result:</span>
+                    <span class="score-pill score-correct" id="sort-ok">✅ 0</span>
+                    <span class="score-pill score-wrong" id="sort-err">❌ 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SENTENCE FRAMES -->
+        <div class="section" id="sentenceframes">
+            <div class="card">
+                <h2>📝 Controlled Context: Sentence Frames</h2>
+                <p class="card-subtitle">Look at the words around the blank. They tell you if you need a <strong>verb</strong> or a <strong>noun</strong>.</p>
+                <p><strong>Verb clues:</strong> modal verbs (can, will, must), "to" before the blank, or a subject doing an action.<br>
+                <strong>Noun clues:</strong> articles (a, the), adjectives, or the blank as the subject/object of the sentence.</p>
+                <div id="frame-quiz-container"></div>
+                <div class="btn-row">
+                    <button class="btn btn-outline" id="frame-reset-btn">🔄 Try Again</button>
+                </div>
+                <div class="score-bar" id="frame-score-bar" style="display:none;">
+                    <span>Result:</span>
+                    <span class="score-pill score-correct" id="frame-ok">✅ 0</span>
+                    <span class="score-pill score-wrong" id="frame-err">❌ 0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.section');
+        tabBtns.forEach(btn => btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            sections.forEach(s => s.classList.remove('active'));
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        }));
+
+        // Gap-fill data
+        const gap1Sentences = [
+            { text: 'Can you <gap> me if the meeting time changes?', answer: 'inform' },
+            { text: 'The website has a lot of useful <gap>.', answer: 'information' },
+            { text: 'Please <gap> the manager about the delay.', answer: 'inform' },
+            { text: 'This <gap> is confidential.', answer: 'information' },
+            { text: 'They will <gap> all employees by email.', answer: 'inform' },
+            { text: 'We need more <gap> before we decide.', answer: 'information' },
+            { text: 'She forgot to <gap> the team.', answer: 'inform' },
+            { text: 'The <gap> in the report was inaccurate.', answer: 'information' },
+            { text: 'I must <gap> my parents about the trip.', answer: 'inform' },
+            { text: 'Accurate <gap> is hard to find online.', answer: 'information' },
+            { text: 'The sign <gap> visitors about the rules.', answer: 'inform' },
+            { text: 'She received important <gap> from the doctor.', answer: 'information' }
+        ];
+        const gap2Sentences = [
+            { text: 'The company plans to <gap> a new vaccine.', answer: 'develop' },
+            { text: 'The <gap> of the new park will take months.', answer: 'development' },
+            { text: 'Engineers <gap> software in teams.', answer: 'develop' },
+            { text: 'This is an exciting new <gap> in medicine.', answer: 'development' },
+            { text: 'They hope to <gap> better products.', answer: 'develop' },
+            { text: 'The housing <gap> is nearly complete.', answer: 'development' },
+            { text: 'We must <gap> our skills continuously.', answer: 'develop' },
+            { text: 'Economic <gap> is a top priority.', answer: 'development' },
+            { text: 'They are trying to <gap> a new strategy.', answer: 'develop' },
+            { text: 'The city approved the housing <gap>.', answer: 'development' },
+            { text: 'He wants to <gap> his leadership skills.', answer: 'develop' },
+            { text: 'Rapid <gap> in technology is amazing.', answer: 'development' }
+        ];
+
+        function buildGapHTML(sentences, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            sentences.forEach((s, i) => {
+                const div = document.createElement('div');
+                div.className = 'gap-sentence';
+                div.innerHTML = `<span class="gap-num">${i+1}.</span> `;
+                const parts = s.text.split('<gap>');
+                div.appendChild(document.createTextNode(parts[0] + ' '));
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'gap-input';
+                input.dataset.answer = s.answer;
+                input.dataset.index = i;
+                input.placeholder = '...';
+                div.appendChild(input);
+                div.appendChild(document.createTextNode(' ' + parts[1]));
+                const fb = document.createElement('span');
+                fb.className = 'gap-feedback';
+                fb.id = `fb-${containerId}-${i}`;
+                div.appendChild(fb);
+                container.appendChild(div);
+            });
+        }
+        buildGapHTML(gap1Sentences, 'gap1-container');
+        buildGapHTML(gap2Sentences, 'gap2-container');
+
+        function checkGapFill(containerId, okId, errId, barId) {
+            const container = document.getElementById(containerId);
+            const inputs = container.querySelectorAll('.gap-input');
+            let correct = 0, wrong = 0;
+            inputs.forEach(inp => {
+                const user = inp.value.trim().toLowerCase();
+                const answer = inp.dataset.answer.toLowerCase();
+                const fb = document.getElementById(`fb-${containerId}-${inp.dataset.index}`);
+                inp.classList.remove('correct', 'wrong');
+                if (user === answer) {
+                    inp.classList.add('correct');
+                    if (fb) { fb.textContent = '✓'; fb.className = 'gap-feedback ok'; }
+                    correct++;
+                } else if (user === '') {
+                    if (fb) { fb.textContent = '← fill in'; fb.className = 'gap-feedback err'; }
+                } else {
+                    inp.classList.add('wrong');
+                    if (fb) { fb.textContent = `✗ (answer: ${answer})`; fb.className = 'gap-feedback err'; }
+                    wrong++;
+                }
+            });
+            document.getElementById(okId).textContent = `✅ ${correct}`;
+            document.getElementById(errId).textContent = `❌ ${wrong}`;
+            document.getElementById(barId).style.display = 'flex';
+        }
+
+        function resetGapFill(containerId, barId) {
+            const container = document.getElementById(containerId);
+            container.querySelectorAll('.gap-input').forEach(inp => {
+                inp.value = '';
+                inp.classList.remove('correct', 'wrong');
+                const fb = document.getElementById(`fb-${containerId}-${inp.dataset.index}`);
+                if (fb) { fb.textContent = ''; fb.className = 'gap-feedback'; }
+            });
+            document.getElementById(barId).style.display = 'none';
+        }
+
+        document.getElementById('check1-btn').addEventListener('click', () => checkGapFill('gap1-container', 'score1-ok', 'score1-err', 'score1-bar'));
+        document.getElementById('reset1-btn').addEventListener('click', () => resetGapFill('gap1-container', 'score1-bar'));
+        document.getElementById('check2-btn').addEventListener('click', () => checkGapFill('gap2-container', 'score2-ok', 'score2-err', 'score2-bar'));
+        document.getElementById('reset2-btn').addEventListener('click', () => resetGapFill('gap2-container', 'score2-bar'));
+        ['gap1-container', 'gap2-container'].forEach(cid => {
+            document.getElementById(cid).addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById(cid === 'gap1-container' ? 'check1-btn' : 'check2-btn').click(); });
+        });
+
+        // ---- SORT (improved drag and drop) ----
+        const sortWords = [
+            { word: 'inform', type: 'verb' }, { word: 'information', type: 'noun' },
+            { word: 'develop', type: 'verb' }, { word: 'development', type: 'noun' },
+            { word: 'manage', type: 'verb' }, { word: 'management', type: 'noun' },
+            { word: 'explain', type: 'verb' }, { word: 'explanation', type: 'noun' },
+            { word: 'govern', type: 'verb' }, { word: 'government', type: 'noun' },
+            { word: 'agree', type: 'verb' }, { word: 'agreement', type: 'noun' },
+            { word: 'improve', type: 'verb' }, { word: 'improvement', type: 'noun' },
+            { word: 'educate', type: 'verb' }, { word: 'education', type: 'noun' },
+            { word: 'organize', type: 'verb' }, { word: 'organization', type: 'noun' },
+            { word: 'celebrate', type: 'verb' }, { word: 'celebration', type: 'noun' }
+        ];
+
+        const sourcePool = document.getElementById('sort-source');
+        const verbColumn = document.getElementById('sort-verb-col');
+        const nounColumn = document.getElementById('sort-noun-col');
+        const verbDrop = document.getElementById('sort-verb-drop');
+        const nounDrop = document.getElementById('sort-noun-drop');
+        let draggedItem = null;
+
+        function createSortItem(sw, idx) {
+            const el = document.createElement('span');
+            el.className = 'sort-item';
+            el.textContent = sw.word;
+            el.dataset.type = sw.type;
+            el.dataset.id = `sort-item-${idx}`;
+            el.draggable = true;
+            el.addEventListener('dragstart', handleDragStart);
+            el.addEventListener('dragend', handleDragEnd);
+            return el;
+        }
+
+        function buildSortUI() {
+            sourcePool.innerHTML = '';
+            verbDrop.innerHTML = '';
+            nounDrop.innerHTML = '';
+            const shuffled = [...sortWords].sort(() => Math.random() - 0.5);
+            shuffled.forEach((sw, idx) => {
+                sourcePool.appendChild(createSortItem(sw, idx));
+            });
+            document.getElementById('sort-score-bar').style.display = 'none';
+        }
+
+        function handleDragStart(e) {
+            draggedItem = this;
+            this.style.opacity = '0.5';
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', this.dataset.id);
+        }
+
+        function handleDragEnd(e) {
+            this.style.opacity = '1';
+            draggedItem = null;
+            document.querySelectorAll('.sort-column, .sort-source-pool').forEach(el => el.classList.remove('drag-over'));
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            this.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            if (!draggedItem) return;
+            const targetPool = this.querySelector('.sort-pool') || this; // if column, use inner pool; else source pool itself
+            if (targetPool === draggedItem.parentNode) return; // same container
+            draggedItem.parentNode.removeChild(draggedItem);
+            targetPool.appendChild(draggedItem);
+            draggedItem.style.opacity = '1';
+            draggedItem = null;
+        }
+
+        // Make columns and source pool droppable
+        [verbColumn, nounColumn].forEach(col => {
+            col.addEventListener('dragover', handleDragOver);
+            col.addEventListener('dragleave', handleDragLeave);
+            col.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                if (!draggedItem) return;
+                const acceptType = this.dataset.accept;
+                const pool = this.querySelector('.sort-pool');
+                if (pool === draggedItem.parentNode) return;
+                draggedItem.parentNode.removeChild(draggedItem);
+                pool.appendChild(draggedItem);
+                draggedItem.style.opacity = '1';
+                draggedItem = null;
+            });
+        });
+
+        sourcePool.addEventListener('dragover', handleDragOver);
+        sourcePool.addEventListener('dragleave', handleDragLeave);
+        sourcePool.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            if (!draggedItem) return;
+            if (this === draggedItem.parentNode) return;
+            draggedItem.parentNode.removeChild(draggedItem);
+            this.appendChild(draggedItem);
+            draggedItem.style.opacity = '1';
+            draggedItem = null;
+        });
+
+        function checkSort() {
+            let correct = 0, wrong = 0;
+            const clearClasses = (el) => el.classList.remove('correct-place', 'wrong-place');
+            document.querySelectorAll('.sort-item').forEach(clearClasses);
+
+            const evaluatePool = (pool, expectedType) => {
+                pool.querySelectorAll('.sort-item').forEach(el => {
+                    if (el.dataset.type === expectedType) {
+                        el.classList.add('correct-place');
+                        correct++;
+                    } else {
+                        el.classList.add('wrong-place');
+                        wrong++;
+                    }
+                });
+            };
+            evaluatePool(verbDrop, 'verb');
+            evaluatePool(nounDrop, 'noun');
+            // items still in source pool are wrong
+            sourcePool.querySelectorAll('.sort-item').forEach(el => {
+                el.classList.add('wrong-place');
+                wrong++;
+            });
+            document.getElementById('sort-ok').textContent = `✅ ${correct}`;
+            document.getElementById('sort-err').textContent = `❌ ${wrong}`;
+            document.getElementById('sort-score-bar').style.display = 'flex';
+        }
+
+        document.getElementById('sort-check-btn').addEventListener('click', checkSort);
+        document.getElementById('sort-reset-btn').addEventListener('click', buildSortUI);
+        buildSortUI();
+
+        // ---- SENTENCE FRAMES ----
+        const frameQuestions = [
+            { before: 'We need to', after: 'the customers about the delay.', options: ['inform', 'information'], answer: 'inform' },
+            { before: 'The website provides detailed', after: 'about the program.', options: ['information', 'inform'], answer: 'information' },
+            { before: 'They must', after: 'a new system to handle orders.', options: ['develop', 'development'], answer: 'develop' },
+            { before: 'The city is planning a big', after: 'near the river.', options: ['development', 'develop'], answer: 'development' },
+            { before: 'She can', after: 'the whole team by herself.', options: ['manage', 'management'], answer: 'manage' },
+            { before: 'Effective', after: 'is crucial for any project.', options: ['management', 'manage'], answer: 'management' },
+            { before: 'Please', after: 'the solution to the class.', options: ['explain', 'explanation'], answer: 'explain' },
+            { before: 'His', after: 'was too complicated.', options: ['explanation', 'explain'], answer: 'explanation' },
+            { before: 'We need to', after: 'on a deadline.', options: ['agree', 'agreement'], answer: 'agree' },
+            { before: 'They signed an', after: 'yesterday.', options: ['agreement', 'agree'], answer: 'agreement' },
+            { before: 'He wants to', after: 'his English skills.', options: ['improve', 'improvement'], answer: 'improve' },
+            { before: 'There is a noticeable', after: 'in her attitude.', options: ['improvement', 'improve'], answer: 'improvement' },
+            { before: 'We should', after: 'the files before the audit.', options: ['organize', 'organization'], answer: 'organize' },
+            { before: 'She works for a non-profit', after: '.', options: ['organization', 'organize'], answer: 'organization' }
+        ];
+
+        function buildFrameQuiz() {
+            const container = document.getElementById('frame-quiz-container');
+            container.innerHTML = '';
+            frameQuestions.forEach((q, i) => {
+                const div = document.createElement('div');
+                div.className = 'frame-sentence';
+                div.innerHTML = `<span class="gap-num">${i+1}.</span> ${q.before} `;
+                const blankDiv = document.createElement('span');
+                blankDiv.className = 'frame-blank';
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn';
+                    btn.textContent = opt;
+                    btn.dataset.questionIndex = i;
+                    btn.dataset.value = opt;
+                    btn.addEventListener('click', handleFrameChoice);
+                    blankDiv.appendChild(btn);
+                });
+                div.appendChild(blankDiv);
+                div.appendChild(document.createTextNode(' ' + q.after));
+                const fb = document.createElement('span');
+                fb.className = 'frame-feedback';
+                fb.id = `frame-fb-${i}`;
+                div.appendChild(fb);
+                container.appendChild(div);
+            });
+            document.getElementById('frame-score-bar').style.display = 'none';
+        }
+
+        function handleFrameChoice(e) {
+            const btn = e.target;
+            const idx = parseInt(btn.dataset.questionIndex);
+            const question = frameQuestions[idx];
+            const chosen = btn.dataset.value;
+            const fb = document.getElementById(`frame-fb-${idx}`);
+            const siblings = btn.parentElement.querySelectorAll('.choice-btn');
+            siblings.forEach(b => b.disabled = true);
+            if (chosen === question.answer) {
+                btn.classList.add('chosen-correct');
+                fb.textContent = '✓';
+                fb.style.color = 'var(--success)';
+            } else {
+                btn.classList.add('chosen-wrong');
+                fb.textContent = `✗ (needs: ${question.answer})`;
+                fb.style.color = 'var(--error)';
+                siblings.forEach(b => { if (b.dataset.value === question.answer) b.classList.add('chosen-correct'); });
+            }
+            updateFrameScore();
+        }
+
+        function updateFrameScore() {
+            let correct = 0, wrong = 0;
+            document.querySelectorAll('#frame-quiz-container .frame-sentence').forEach(div => {
+                if (div.querySelector('.chosen-correct') && !div.querySelector('.chosen-wrong')) correct++;
+                if (div.querySelector('.chosen-wrong')) wrong++;
+            });
+            document.getElementById('frame-ok').textContent = `✅ ${correct}`;
+            document.getElementById('frame-err').textContent = `❌ ${wrong}`;
+            document.getElementById('frame-score-bar').style.display = 'flex';
+        }
+
+        document.getElementById('frame-reset-btn').addEventListener('click', buildFrameQuiz);
+        buildFrameQuiz();
+    </script>
+</body>
+</html>
